@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annamalaiyar Pooja Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header Component -->
+    <div id="headerContainer"></div>
+
+    <main class="container">
+        <section class="products-section">
+            <div class="products-header">
+                <h2>Our Products</h2>
+                <div class="sort-container">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="default">Default</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="price-asc">Price (Low to High)</option>
+                        <option value="price-desc">Price (High to Low)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: ₹<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Form Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-form-container">
+            <div class="checkout-header">
+                <h2>Order Enquiry Form</h2>
+                <button class="close-checkout" id="closeCheckout">&times;</button>
+            </div>
+            <form id="checkoutForm" class="google-form-style">
+                <div class="form-group">
+                    <label for="customerName">Name <span class="required">*</span></label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email <span class="required">*</span></label>
+                    <input type="email" id="customerEmail" name="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Phone <span class="required">*</span></label>
+                    <input type="tel" id="customerPhone" name="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerAddress">Address <span class="required">*</span></label>
+                    <textarea id="customerAddress" name="customerAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Order Summary</label>
+                    <div class="order-summary" id="orderSummary">
+                        <!-- Order summary will be populated here -->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Total Amount</label>
+                    <div class="total-amount">₹<span id="formTotal">0</span></div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" id="cancelCheckout">Cancel</button>
+                    <button type="submit" class="submit-btn">Submit Enquiry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Shop</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="admin-login.html">Admin</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>📞 Phone: +91 1234567890</p>
+                    <p>📱 WhatsApp: +91 1234567890</p>
+                    <p>✉️ Email: info@rudrakshaworld.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Address</h3>
+                    <p>123 Spiritual Street<br>Mumbai, Maharashtra 400001<br>India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rudraksha World. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="header.js"></script>
+    <script src="script.js"></script>
+    <script src="checkout.js"></script>
+    <script>
+        // Load header component
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('header.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('headerContainer').innerHTML = html;
+                    // Initialize header after loading
+                    if (typeof initMobileMenu === 'function') {
+                        initMobileMenu();
+                    }
+                    if (typeof initDropdowns === 'function') {
+                        initDropdowns();
+                    }
+                    if (typeof initAuthLinks === 'function') {
+                        initAuthLinks();
+                    }
+                    if (typeof initCartBadge === 'function') {
+                        initCartBadge();
+                    }
+                    if (typeof initCategoryFilters === 'function') {
+                        initCategoryFilters();
+                    }
+                    // Connect cart button
+                    const headerCartBtn = document.getElementById('headerCartBtn');
+                    if (headerCartBtn && typeof openCart === 'function') {
+                        headerCartBtn.addEventListener('click', openCart);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading header:', error);
+                    // Fallback: create basic header structure
+                    document.getElementById('headerContainer').innerHTML = `
+                        <header class="main-header">
+                            <div class="header-container">
+                                <div class="header-logo">
+                                    <a href="index.html">Annamalaiyar Pooja Shop</a>
+                                </div>
+                            </div>
+                        </header>
+                    `;
+                });
+        });
+    </script>
+</body>
+</html>
+

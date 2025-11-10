@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Annamalaiyar Pooja Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <h1>🕉️ Admin Dashboard</h1>
+            <div class="admin-header-right">
+                <a href="index.html" class="shop-link">Shop</a>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard Navigation Tabs -->
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" data-tab="products">
+                🛍️ Products
+            </button>
+            <button class="tab-btn" data-tab="orders">
+                📦 Orders <span class="notification-badge" id="ordersBadge" style="display: none;">0</span>
+            </button>
+            <button class="tab-btn" data-tab="users">
+                👤 Users
+            </button>
+            <button class="tab-btn" data-tab="reports">
+                📊 Reports
+            </button>
+            <button class="tab-btn" data-tab="settings">
+                ⚙️ Settings
+            </button>
+        </div>
+
+        <!-- Products Section -->
+        <section class="dashboard-section active" id="productsSection">
+            <div class="admin-section">
+                <h2>Product Management</h2>
+                
+                <!-- Add/Edit Product Form -->
+                <div class="product-form-container">
+                    <h3 id="formTitle">Add New Product</h3>
+                    <form id="productForm" class="product-form">
+                        <input type="hidden" id="productId" name="productId">
+                        
+                        <div class="form-group">
+                            <label for="productImage">Product Image <span class="required">*</span></label>
+                            <div class="image-upload-container">
+                                <div class="drag-drop-area" id="dragDropArea">
+                                    <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
+                                    <div class="drag-drop-content">
+                                        <div class="upload-icon">📷</div>
+                                        <p><strong>Upload Image Manually</strong></p>
+                                        <p>Drag & drop image here or <span class="click-upload">click to browse</span></p>
+                                        <p class="upload-hint">Supported: JPG, PNG, GIF (Max 5MB)</p>
+                                    </div>
+                                    <img id="imagePreview" class="image-preview" style="display: none;">
+                                    <button type="button" id="clearImageBtn" class="clear-image-btn" style="display: none;" onclick="clearImagePreview()">✕ Remove Image</button>
+                                </div>
+                                <div class="image-url-section">
+                                    <label for="productImage" class="url-label">Or Enter Image URL:</label>
+                                    <input type="url" id="productImage" name="productImage" 
+                                           placeholder="https://example.com/image.jpg" class="image-url-input">
+                                </div>
+                                <small>Upload image manually using the box above, or paste an image URL</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productName">Product Name <span class="required">*</span></label>
+                            <input type="text" id="productName" name="productName" required 
+                                   placeholder="e.g., 108 Beads Rudraksha Mala">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productPrice">Price (₹) <span class="required">*</span></label>
+                            <input type="number" id="productPrice" name="productPrice" required 
+                                   min="0" step="0.01" placeholder="999.00">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productDescription">Description <span class="required">*</span></label>
+                            <textarea id="productDescription" name="productDescription" required 
+                                      rows="4" placeholder="Enter product description..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productCategory">Category <span class="required">*</span></label>
+                            <select id="productCategory" name="productCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="rudraksha-malas">Rudraksha Malas</option>
+                                <option value="rudraksha-bracelets">Rudraksha Bracelets</option>
+                                <option value="necklaces">Necklaces</option>
+                                <option value="bracelets">Bracelets</option>
+                                <option value="pooja-supplies">Pooja Supplies</option>
+                                <option value="idols-statues">Idols & Statues</option>
+                                <option value="energy-stones">Energy Stones</option>
+                                <option value="karungali">Karungali</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productStockStatus">Stock Status <span class="required">*</span></label>
+                            <select id="productStockStatus" name="productStockStatus" required>
+                                <option value="in-stock">In Stock</option>
+                                <option value="out-of-stock">Out of Stock</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn" id="submitBtn">Add Product</button>
+                            <button type="button" class="cancel-btn" id="cancelBtn" style="display: none;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Products List -->
+                <div class="products-list-container">
+                    <h3>Existing Products</h3>
+                    <div class="products-list" id="productsList">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section class="dashboard-section" id="ordersSection">
+            <div class="admin-section">
+                <h2>Order Management</h2>
+                <div id="ordersContainer">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section class="dashboard-section" id="usersSection">
+            <div class="admin-section">
+                <h2>User Management</h2>
+                <div class="users-container">
+                    <div class="users-header">
+                        <h3>Customer Accounts</h3>
+                        <button class="add-user-btn" onclick="showAddUserForm()">+ Add User</button>
+                    </div>
+                    <div id="usersList">
+                        <!-- Users will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section class="dashboard-section" id="reportsSection">
+            <div class="admin-section">
+                <h2>Sales & Analytics</h2>
+                <div class="reports-container">
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <h3>Total Revenue</h3>
+                            <p class="report-value" id="totalRevenue">₹0.00</p>
+                        </div>
+                        <div class="report-card">
+                            <h3>Total Orders</h3>
+                            <p class="report-value" id="totalOrders">0</p>
+                        </div>
+                        <div class="report-card">
+                            <h3>Total Products</h3>
+                            <p class="report-value" id="totalProducts">0</p>
+                        </div>
+                        <div class="report-card">
+                            <h3>Total Customers</h3>
+                            <p class="report-value" id="totalCustomers">0</p>
+                        </div>
+                    </div>
+                    <div class="recent-orders-summary">
+                        <h3>Recent Orders</h3>
+                        <div id="recentOrdersList">
+                            <!-- Recent orders will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="dashboard-section" id="settingsSection">
+            <div class="admin-section">
+                <h2>Settings</h2>
+                <div class="settings-container">
+                    <div class="settings-group">
+                        <h3>Site Settings</h3>
+                        <div class="form-group">
+                            <label for="siteName">Site Name</label>
+                            <input type="text" id="siteName" placeholder="Annamalaiyar Pooja Shop">
+                        </div>
+                        <div class="form-group">
+                            <label for="siteEmail">Contact Email</label>
+                            <input type="email" id="siteEmail" placeholder="info@annamalaiyarpoojashop.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="sitePhone">Contact Phone</label>
+                            <input type="tel" id="sitePhone" placeholder="+91 1234567890">
+                        </div>
+                        <button class="submit-btn" onclick="saveSiteSettings()">Save Site Settings</button>
+                    </div>
+                    <div class="settings-group">
+                        <h3>Payment Settings</h3>
+                        <div class="form-group">
+                            <label for="paymentMethod">Payment Methods</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" id="cashOnDelivery" checked> Cash on Delivery</label>
+                                <label><input type="checkbox" id="onlinePayment"> Online Payment</label>
+                                <label><input type="checkbox" id="bankTransfer"> Bank Transfer</label>
+                            </div>
+                        </div>
+                        <button class="submit-btn" onclick="savePaymentSettings()">Save Payment Settings</button>
+                    </div>
+                    <div class="settings-group">
+                        <h3>Admin Account</h3>
+                        <div class="form-group">
+                            <label for="adminUsername">Username</label>
+                            <input type="text" id="adminUsername" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminNewPassword">New Password</label>
+                            <input type="password" id="adminNewPassword" placeholder="Enter new password">
+                        </div>
+                        <button class="submit-btn" onclick="changeAdminPassword()">Change Password</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+    <script src="admin-orders.js"></script>
+    <script src="admin-dashboard.js"></script>
+    <script>
+        // Protect admin page - check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            protectAdminPage();
+            updateOrdersBadge();
+        });
+        
+        // Update orders notification badge
+        function updateOrdersBadge() {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const newOrdersCount = orders.filter(o => !o.viewed).length;
+            const badge = document.getElementById('ordersBadge');
+            if (badge) {
+                if (newOrdersCount > 0) {
+                    badge.textContent = newOrdersCount;
+                    badge.style.display = 'inline-block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

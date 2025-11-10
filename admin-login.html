@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Rudraksha World</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🕉️ Admin Login</h1>
+                <p>Rudraksha World - Product Management</p>
+                <p class="admin-note">Single Admin Access Only</p>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" name="username" required 
+                           placeholder="Enter your username" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required 
+                           placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                <div class="form-message" id="loginMessage"></div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            
+            <div class="login-footer">
+                <a href="index.html">← Back to Shop</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script>
+        // Initialize admin on page load
+        initializeAdmin();
+        
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const messageEl = document.getElementById('loginMessage');
+            
+            // Add rate limiting check
+            const loginAttempts = parseInt(localStorage.getItem('loginAttempts') || '0');
+            const lastAttemptTime = parseInt(localStorage.getItem('lastAttemptTime') || '0');
+            const now = Date.now();
+            
+            // Reset attempts after 15 minutes
+            if (now - lastAttemptTime > 900000) {
+                localStorage.setItem('loginAttempts', '0');
+            }
+            
+            // Block after 5 failed attempts
+            if (loginAttempts >= 5) {
+                messageEl.textContent = 'Too many failed login attempts. Please try again after 15 minutes.';
+                messageEl.className = 'form-message error';
+                return;
+            }
+            
+            const result = login(username, password);
+            messageEl.textContent = result.message;
+            messageEl.className = 'form-message ' + (result.success ? 'success' : 'error');
+            
+            if (result.success) {
+                localStorage.setItem('loginAttempts', '0');
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 1000);
+            } else {
+                // Increment failed attempts
+                localStorage.setItem('loginAttempts', (loginAttempts + 1).toString());
+                localStorage.setItem('lastAttemptTime', now.toString());
+            }
+        });
+    </script>
+</body>
+</html>
+

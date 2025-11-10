@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Orders</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🕉️ Admin Panel - Orders</h1>
+            <nav>
+                <a href="index.html">Shop</a>
+                <a href="admin.html">Products</a>
+                <a href="admin-orders.html" class="active">Orders <span class="notification-badge" id="ordersBadge" style="display: none;">0</span></a>
+            </nav>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="admin-section">
+            <h2>Order Management</h2>
+            <div id="ordersContainer">
+                <!-- Orders will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="admin-orders.js"></script>
+    <script>
+        // Protect admin page - check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            protectAdminPage();
+        });
+    </script>
+</body>
+</html>
+

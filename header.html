@@ -1,0 +1,77 @@
+<!-- Header Component for Annamalaiyar Pooja Shop -->
+<header class="main-header">
+    <div class="header-container">
+        <!-- Logo -->
+        <div class="header-logo">
+            <a href="index.html">Annamalaiyar Pooja Shop</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation Menu -->
+        <nav class="header-nav" id="headerNav">
+            <ul class="nav-menu">
+                <!-- Rudraksha Dropdown -->
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Rudraksha <span class="dropdown-arrow">▼</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" class="dropdown-link" data-category="rudraksha-malas">Rudraksha Malas</a></li>
+                        <li><a href="#" class="dropdown-link" data-category="rudraksha-bracelets">Rudraksha Bracelets</a></li>
+                    </ul>
+                </li>
+
+                <!-- Spiritual Jewelry Dropdown -->
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Spiritual Jewelry <span class="dropdown-arrow">▼</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" class="dropdown-link" data-category="necklaces">Necklaces</a></li>
+                        <li><a href="#" class="dropdown-link" data-category="bracelets">Bracelets</a></li>
+                    </ul>
+                </li>
+
+                <!-- Pooja Supplies -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-category="pooja-supplies">Pooja Supplies</a>
+                </li>
+
+                <!-- Idols & Statues -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-category="idols-statues">Idols & Statues</a>
+                </li>
+
+                <!-- Energy Stones -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-category="energy-stones">Energy Stones</a>
+                </li>
+
+                <!-- Karungali -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-category="karungali">Karungali</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Right Side: Auth Links & Cart -->
+        <div class="header-right">
+            <!-- Auth Links -->
+            <div class="auth-links">
+                <a href="admin-login.html" class="auth-link" id="loginLink">Login</a>
+                <a href="#" class="auth-link hidden" id="accountLink">Account</a>
+                <a href="admin.html" class="auth-link hidden" id="adminLink">Admin</a>
+                <a href="#" class="auth-link hidden" id="logoutLink">Logout</a>
+            </div>
+
+            <!-- Cart Icon -->
+            <button class="cart-icon-btn" id="headerCartBtn" aria-label="Shopping cart">
+                <span class="cart-icon">🛒</span>
+                <span class="cart-badge" id="headerCartBadge" style="display: none;">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
